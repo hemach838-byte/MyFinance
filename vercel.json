@@ -4,6 +4,10 @@
     {
       "source": "/",
       "destination": "/finance/index.html"
+    },
+    {
+      "source": "/:page.html",
+      "destination": "/finance/:page.html"
     }
   ]
 }
