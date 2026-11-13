@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Fin ance Tracker</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style.css/global.css" />
+    <link rel="stylesheet" href="../style.css/main.css" />
+    <link rel="stylesheet" href="../style.css/sidebar.css" />
+    <link rel="stylesheet" href="../style.css/cards.css" />
+    <link rel="stylesheet" href="../style.css/welcome.css" />
+    <link rel="stylesheet" href="../style.css/transaction.css" />
+    <link rel="stylesheet" href="../style.css/expenses.css" />
+    <link rel="stylesheet" href="../style.css/monthly.css" />
+    <link rel="stylesheet" href="../style.css/recentT.css" />
+    <link rel="stylesheet" href="../style.css/responsive.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../images/logo.svg" alt="Logo" />
+        </div>
+        <nav>
+          <ul>
+            <li>
+              <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#transactions">
+                <i class="fa-solid fa-list"></i>
+                Transactions
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#add-transaction">
+                <i class="fa-solid fa-circle-plus"></i>
+                Add Transaction
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#categories">
+                <i class="fa-solid fa-tags"></i>
+                Categories
+              </a>
+            </li>
+
+            <li>
+              <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+              </a>
+            </li>
+
+            <li>
+              <a href="budgets.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budgets
+              </a>
+            </li>
+
+            <li>
+              <a href="goals.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Goals
+              </a>
+            </li>
+
+            <li>
+              <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+
+          <div class="user-details">
+            <h4 id="sidebar-username">My Account</h4>
+            <p>Logged in</p>
+          </div>
+
+          <button
+            type="button"
+            class="user-menu-icon"
+            id="user-menu-button"
+            aria-label="Open account menu"
+          >
+            <i class="fas fa-ellipsis-v"></i>
+          </button>
+
+          <div class="user-dropdown" id="user-dropdown">
+            <button type="button" id="profile-option">
+              <i class="fas fa-user"></i> My Profile
+            </button>
+
+            <button type="button" id="logout-option" class="logout-option">
+              <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+      </aside>
+      <main class="content">
+        <section class="welcome">
+          <div>
+            <p>Welcome back, Hema! 👏</p>
+            <p>Here's your financial overview</p>
+          </div>
+          <div>
+            <input
+              type="month"
+              id="dashboard-month"
+              aria-label="Filter dashboard by month"
+              title="Filter by month (clear to show all)"
+            />
+          </div>
+        </section>
+        <section class="cards">
+          <div class="card balance-card">
+            <div class="card-left">
+              <h3>Total Balance</h3>
+              <h1 id="balance">₹0</h1>
+              <p>
+                <span class="percentage">+12.5%</span>
+                <span>from last month</span>
+              </p>
+            </div>
+            <div class="card-right">
+              <div class="icon-circle">
+                <i class="fa-solid fa-wallet"></i>
+              </div>
+              <i class="fa-solid fa-arrow-trend-up trend-icon"></i>
+            </div>
+          </div>
+          <div class="card income-card">
+            <div class="card-left">
+              <h3>Total Income</h3>
+              <h1 id="income">₹0</h1>
+              <p>
+                <span class="percentage">+12.5%</span>
+                <span>from last month</span>
+              </p>
+            </div>
+            <div class="card-right">
+              <div class="icon-circle">
+                <i class="fa-solid fa-arrow-down"></i>
+              </div>
+              <i class="fa-solid fa-arrow-trend-up trend-icon"></i>
+            </div>
+          </div>
+          <div class="card expense-card">
+            <div class="card-left">
+              <h3>Total Expenses</h3>
+              <h1 id="expenses">₹0</h1>
+              <p>
+                <span class="percentage">+12.5%</span>
+                <span>from last month</span>
+              </p>
+            </div>
+            <div class="card-right">
+              <div class="icon-circle">
+                <i class="fa-solid fa-arrow-up"></i>
+              </div>
+              <i class="fa-solid fa-arrow-trend-up trend-icon"></i>
+            </div>
+          </div>
+          <div class="card savings-card">
+            <div class="card-left">
+              <h3>Total Savings</h3>
+              <h1 id="savings">₹0</h1>
+              <p>
+                <span class="percentage">+12.5%</span>
+                <span>from last month</span>
+              </p>
+            </div>
+            <div class="card-right">
+              <div class="icon-circle">
+                <i class="fa-solid fa-piggy-bank"></i>
+              </div>
+              <i class="fa-solid fa-arrow-trend-up trend-icon"></i>
+            </div>
+          </div>
+        </section>
+        <section class="transaction-form" id="add-transaction">
+          <h2>Add New Transaction</h2>
+          <form>
+            <div class="row">
+              <div class="form-group">
+                <label for="transaction-title">Title</label>
+                <input
+                  type="text"
+                  id="transaction-title"
+                  placeholder="Enter title"
+                />
+                <small class="error-message" id="title-error"></small>
+              </div>
+              <div class="form-group">
+                <label for="transaction-amount">Amount</label>
+                <input
+                  type="number"
+                  id="transaction-amount"
+                  placeholder="Enter amount"
+                />
+                <small class="error-message" id="amount-error"></small>
+              </div>
+              <div class="form-group">
+                <label for="select-category">Category</label>
+                <select id="select-category">
+                  <option value="" disabled selected>Select category</option>
+                  <option value="salary">Salary</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="investment">Investment</option>
+                  <option value="gift">Gift</option>
+                  <option value="bonus">Bonus</option>
+                  <option value="food">Food</option>
+                  <option value="transportation">Transportation</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="healthcare">Healthcare</option>
+                  <option value="education">Education</option>
+                  <option value="rent">Rent</option>
+                  <option value="travel">Travel</option>
+                  <option value="bill">Bill</option>
+                  <option value="groceries">Groceries</option>
+                  <option value="insurance">Insurance</option>
+                  <option value="emi/loans">EMI/Loans</option>
+                  <option value="other">Other</option>
+                </select>
+                <small class="error-message" id="category-error"></small>
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label class="income-btn">
+                  <input type="radio" name="type" value="income" checked />
+                  <i class="fa-solid fa-arrow-down"></i>
+                  Income
+                </label>
+                <label class="expense-btn">
+                  <input type="radio" name="type" value="expense" />
+                  <i class="fa-solid fa-arrow-up"></i>
+                  Expense
+                </label>
+              </div>
+              <div class="form-group">
+                <label for="transaction-date">Date</label>
+                <input type="date" id="transaction-date" />
+                <small class="error-message" id="date-error"></small>
+              </div>
+              <div class="form-group">
+                <button type="submit" id="Submit-button">
+                  Add Transaction
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+        <section class="dashboard-bottom">
+          <div class="recent-transactions" id="transactions">
+            <div class="section-header">
+              <h2>Recent Transactions</h2>
+              <a href="#" id="view-all-btn">View All</a>
+            </div>
+            <!-- Search & Filter -->
+            <div class="transaction-filters">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="text"
+                  id="search-input"
+                  placeholder="Search transactions..."
+                />
+              </div>
+
+              <select id="type-filter">
+                <option value="all">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+
+              <select id="category-filter">
+                <option value="all">All Categories</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="investment">Investment</option>
+                <option value="gift">Gift</option>
+                <option value="bonus">Bonus</option>
+                <option value="food">Food</option>
+                <option value="transportation">Transportation</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="shopping">Shopping</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="education">Education</option>
+                <option value="rent">Rent</option>
+                <option value="travel">Travel</option>
+                <option value="bill">Bill</option>
+                <option value="groceries">Groceries</option>
+                <option value="insurance">Insurance</option>
+                <option value="emi/loans">EMI/Loans</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="transaction-table">
+              <div class="table-header">
+                <span>Title</span>
+                <span>Category</span>
+                <span>Type</span>
+                <span>Amount</span>
+                <span>Date</span>
+                <span>Actions</span>
+              </div>
+
+              <div id="transaction-list">
+                <!-- Transactions will be added using JavaScript -->
+              </div>
+            </div>
+          </div>
+          <!-- Expenses by Category -->
+          <div class="expenses-category" id="categories">
+            <h2>Expenses by Category</h2>
+            <div class="category-content">
+              <div class="chart-container">
+                <canvas id="expenseChart"></canvas>
+              </div>
+
+              <div class="category-list" id="category-list"></div>
+            </div>
+          </div>
+        </section>
+        <section class="monthly-summary">
+          <div class="section-header">
+            <h2>Monthly Summary</h2>
+
+            <select id="month-select">
+              <option value="january">January</option>
+              <option value="february">February</option>
+              <option value="march">March</option>
+              <option value="april">April</option>
+              <option value="may">May</option>
+              <option value="june">June</option>
+              <option value="july" selected>July</option>
+              <option value="august">August</option>
+              <option value="september">September</option>
+              <option value="october">October</option>
+              <option value="november">November</option>
+              <option value="december">December</option>
+            </select>
+          </div>
+
+          <div class="summary-content">
+            <div class="summary-box income-summary">
+              <i class="fa-solid fa-arrow-down"></i>
+
+              <div>
+                <p>Total Income</p>
+                <h3 id="summary-income">₹0</h3>
+              </div>
+            </div>
+
+            <div class="summary-box expense-summary">
+              <i class="fa-solid fa-arrow-up"></i>
+
+              <div>
+                <p>Total Expenses</p>
+                <h3 id="summary-expenses">₹0</h3>
+              </div>
+            </div>
+
+            <div class="summary-box saving-summary">
+              <i class="fa-solid fa-piggy-bank"></i>
+
+              <div>
+                <p>Total Savings</p>
+                <h3 id="summary-savings">₹0</h3>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

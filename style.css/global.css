@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Layout */
+  --sidebar-width: 250px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 4px 20px rgba(76, 61, 209, 0.06);
+
+  /* Surfaces */
+  --bg-main: #f2f3fc;
+  --bg-white: #ffffff;
+  --bg-input: #f8f9fd;
+  --border-color: #eaebf5;
+
+  /* Text */
+  --text-dark: #1e2033;
+  --text-gray: #8b8da3;
+  --text-light-gray: #a9abc0;
+
+  /* Sidebar */
+  --sidebar-grad-start: #6c63f5;
+  --sidebar-grad-end: #4636d6;
+
+  /* Brand / accent */
+  --indigo: #6a5cf5;
+  --indigo-dark: #5646e0;
+  --indigo-light: #e7e4fd;
+
+  /* Semantic colors */
+  --green: #22c58b;
+  --green-dark: #17a877;
+  --green-light: #e0f9ef;
+
+  --red: #f45b69;
+  --red-dark: #e94357;
+  --red-light: #fde6e8;
+
+  --yellow: #ffb648;
+  --yellow-light: #fff3e0;
+
+  --purple: #8b6cf5;
+  --purple-light: #efe9fe;
+
+  --pink: #f562a0;
+  --pink-light: #fde8f2;
+
+  --gray-chart: #c7c9db;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Poppins", "Inter", sans-serif;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--indigo) !important;
+}
+
+i.fa-solid {
+  line-height: 1;
+}
+
+/* Reusable surface used by every card-like block across the dashboard */
+.surface-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}

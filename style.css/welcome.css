@@ -1,0 +1,30 @@
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.welcome p:first-child {
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.welcome p:last-child {
+  color: var(--text-gray);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.welcome input[type="date"] {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  box-shadow: var(--shadow-card);
+  color: var(--text-dark);
+  font-weight: 500;
+}

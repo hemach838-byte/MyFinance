@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - MyFinance</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0878ee, #00358f 55%, #0053c7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Decorative background waves */
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        width: 700px;
+        height: 700px;
+        border-radius: 45%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::before {
+        top: -560px;
+        left: -150px;
+        background: rgba(80, 180, 255, 0.22);
+        transform: rotate(25deg);
+      }
+
+      body::after {
+        bottom: -610px;
+        right: -100px;
+        background: rgba(70, 170, 255, 0.25);
+        transform: rotate(-25deg);
+      }
+
+      .main-container {
+        width: 100%;
+        max-width: 1450px;
+        min-height: 750px;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 35px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* LEFT SIDE */
+
+      .welcome-section {
+        color: white;
+        padding: 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 650px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 55px;
+      }
+
+      .brand-icon {
+        font-size: 55px;
+        color: white;
+      }
+
+      .brand h1 {
+        font-size: clamp(38px, 5vw, 68px);
+        font-weight: 800;
+        letter-spacing: -2px;
+      }
+
+      .brand h1 span {
+        color: #45d5ff;
+      }
+
+      .welcome-title {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: clamp(65px, 8vw, 105px);
+        font-weight: normal;
+        margin-bottom: 10px;
+      }
+
+      .yellow-line {
+        width: 290px;
+        height: 12px;
+        border-top: 9px solid #ffca28;
+        border-radius: 50%;
+        transform: rotate(-6deg);
+        margin: 0 0 35px 140px;
+      }
+
+      .tagline {
+        font-size: 29px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 15px;
+      }
+
+      .description {
+        font-size: 23px;
+        font-style: italic;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .finance-illustration {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 65px;
+        min-height: 210px;
+      }
+
+      .piggy {
+        font-size: clamp(90px, 12vw, 145px);
+        filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.2));
+      }
+
+      .phone {
+        width: 155px;
+        height: 220px;
+        background: linear-gradient(145deg, #ffffff, #b7e2ff);
+        border: 9px solid #163c70;
+        border-radius: 27px;
+        transform: rotate(7deg);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .phone-icon {
+        font-size: 48px;
+        color: #0866dc;
+      }
+
+      .chart {
+        display: flex;
+        align-items: end;
+        gap: 7px;
+        height: 65px;
+      }
+
+      .chart span {
+        display: block;
+        width: 17px;
+        background: #0874ec;
+        border-radius: 4px 4px 0 0;
+      }
+
+      .chart span:nth-child(1) {
+        height: 25px;
+      }
+      .chart span:nth-child(2) {
+        height: 40px;
+      }
+      .chart span:nth-child(3) {
+        height: 55px;
+      }
+      .chart span:nth-child(4) {
+        height: 65px;
+      }
+
+      .coins {
+        font-size: 48px;
+        filter: drop-shadow(0 8px 5px rgba(0, 0, 0, 0.2));
+      }
+
+      /* RIGHT SIDE LOGIN CARD */
+
+      .login-container {
+        width: 100%;
+        max-width: 600px;
+        justify-self: center;
+        padding: 50px 40px;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 20px;
+        box-shadow: 0 20px 55px rgba(0, 20, 80, 0.28);
+      }
+
+      .login-container h2 {
+        text-align: center;
+        color: #092f79;
+        font-size: clamp(29px, 3vw, 43px);
+        margin-bottom: 15px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #596782;
+        font-size: 21px;
+        margin-bottom: 30px;
+      }
+
+      .security-divider {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 28px;
+      }
+
+      .security-divider::before,
+      .security-divider::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: #dce2ef;
+      }
+
+      .lock-circle {
+        width: 48px;
+        height: 48px;
+        background: #0864e8;
+        color: white;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-wrapper .field-icon {
+        position: absolute;
+        left: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 21px;
+        color: #687895;
+        pointer-events: none;
+      }
+
+      input {
+        width: 100%;
+        height: 75px;
+        padding: 15px 55px 15px 70px;
+        border: 2px solid #d8deeb;
+        border-radius: 17px;
+        font-size: 19px;
+        color: #263b58;
+        background: white;
+        transition: 0.3s;
+      }
+
+      input::placeholder {
+        color: #68738e;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #0867e9;
+        box-shadow: 0 0 0 4px rgba(8, 103, 233, 0.09);
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        width: 35px;
+        color: #65738e;
+        cursor: pointer;
+        font-size: 19px;
+      }
+
+      button:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      #login-button {
+        width: 100%;
+        height: 82px;
+        border: none;
+        border-radius: 16px;
+        background: linear-gradient(90deg, #0865e8, #0753cf);
+        color: white;
+        font-size: 26px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+      }
+
+      #login-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 20px rgba(0, 80, 200, 0.25);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        color: #6c7892;
+        margin: 28px 0;
+        font-size: 15px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #d8deeb;
+      }
+
+      #google-button {
+        width: 100%;
+        height: 65px;
+        border: 2px solid #d8deeb;
+        border-radius: 14px;
+        background: white;
+        color: #33415d;
+        font-size: 19px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 13px;
+        transition: 0.3s;
+      }
+
+      #google-button:hover:not(:disabled) {
+        background: #f4f8ff;
+        border-color: #8ab4f8;
+      }
+
+      .google-icon {
+        font-weight: bold;
+        font-size: 24px;
+        color: #4285f4;
+      }
+
+      .register-text {
+        text-align: center;
+        color: #53617c;
+        margin: 30px 0;
+        font-size: 17px;
+      }
+
+      .register-text a {
+        color: #075fe0;
+        font-weight: bold;
+        text-decoration: none;
+        margin-left: 6px;
+      }
+
+      .register-text a:hover {
+        text-decoration: underline;
+      }
+
+      .secure-message {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 18px 10px;
+        background: #eaf2ff;
+        border-radius: 14px;
+        color: #075fe0;
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 20px;
+      }
+
+      #message {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 15px;
+        min-height: 20px;
+      }
+
+      .error {
+        color: #d93025;
+      }
+
+      .success {
+        color: #188038;
+      }
+
+      /* RESPONSIVE DESIGN */
+
+      @media (max-width: 950px) {
+        body {
+          padding: 20px;
+        }
+
+        .main-container {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+
+        .welcome-section {
+          min-height: auto;
+          padding: 25px 15px;
+        }
+
+        .brand {
+          justify-content: center;
+          margin-bottom: 20px;
+        }
+
+        .welcome-title {
+          text-align: center;
+          font-size: 65px;
+        }
+
+        .yellow-line {
+          margin: 0 auto 25px;
+        }
+
+        .finance-illustration {
+          margin-top: 25px;
+        }
+
+        .login-container {
+          max-width: 600px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        body {
+          padding: 15px;
+        }
+
+        .welcome-section {
+          padding: 15px 5px;
+        }
+
+        .brand h1 {
+          font-size: 38px;
+        }
+
+        .brand-icon {
+          font-size: 38px;
+        }
+
+        .welcome-title {
+          font-size: 52px;
+        }
+
+        .tagline {
+          font-size: 22px;
+        }
+
+        .description {
+          font-size: 17px;
+        }
+
+        .finance-illustration {
+          gap: 8px;
+          margin-top: 20px;
+        }
+
+        .piggy {
+          font-size: 75px;
+        }
+
+        .phone {
+          width: 105px;
+          height: 150px;
+          border-width: 6px;
+        }
+
+        .coins {
+          font-size: 30px;
+        }
+
+        .login-container {
+          padding: 35px 20px;
+        }
+
+        .login-container h2 {
+          font-size: 27px;
+        }
+
+        .subtitle {
+          font-size: 16px;
+        }
+
+        input {
+          height: 62px;
+          font-size: 15px;
+          padding-left: 55px;
+        }
+
+        .input-wrapper .field-icon {
+          left: 17px;
+        }
+
+        #login-button {
+          height: 65px;
+          font-size: 21px;
+        }
+
+        #google-button {
+          height: 58px;
+          font-size: 16px;
+        }
+
+        .secure-message {
+          font-size: 14px;
+        }
+      }
+
+      /* DESKTOP: FIT LOGIN PAGE INSIDE SCREEN */
+      @media (min-width: 951px) {
+        body {
+          min-height: 100vh;
+          padding: 12px 24px;
+          overflow-y: hidden;
+        }
+
+        .main-container {
+          height: calc(100vh - 24px);
+          min-height: 0;
+          align-items: center;
+          gap: 25px;
+        }
+
+        .welcome-section {
+          min-height: 0;
+          padding: 20px;
+        }
+
+        .brand {
+          margin-bottom: 30px;
+        }
+
+        .welcome-title {
+          font-size: clamp(65px, 6vw, 90px);
+        }
+
+        .finance-illustration {
+          margin-top: 30px;
+          min-height: 160px;
+        }
+
+        .phone {
+          height: 175px;
+        }
+
+        /* Make login card shorter */
+        .login-container {
+          padding: 30px 40px;
+        }
+
+        .login-container h2 {
+          margin-bottom: 10px;
+        }
+
+        .subtitle {
+          margin-bottom: 18px;
+          font-size: 19px;
+        }
+
+        .security-divider {
+          margin-bottom: 18px;
+        }
+
+        .lock-circle {
+          width: 42px;
+          height: 42px;
+        }
+
+        .form-group {
+          margin-bottom: 16px;
+        }
+
+        input {
+          height: 62px;
+          font-size: 17px;
+        }
+
+        #login-button {
+          height: 68px;
+          margin-top: 5px;
+        }
+
+        .divider {
+          margin: 18px 0;
+        }
+
+        #google-button {
+          height: 56px;
+        }
+
+        .register-text {
+          margin: 20px 0;
+        }
+
+        .secure-message {
+          padding: 13px 10px;
+          font-size: 16px;
+        }
+
+        #message {
+          margin-top: 8px;
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="main-container">
+      <!-- LEFT WELCOME SECTION -->
+      <section class="welcome-section">
+        <div class="brand">
+          <div class="brand-icon">📊</div>
+          <h1>My<span>Finance</span></h1>
+        </div>
+
+        <h2 class="welcome-title">Welcome!</h2>
+        <div class="yellow-line"></div>
+
+        <p class="tagline">Track · Manage · Grow</p>
+
+        <p class="description">Take control of your finances today!</p>
+
+        <div class="finance-illustration">
+          <div class="piggy">🐷</div>
+
+          <div class="phone">
+            <div class="phone-icon">↗</div>
+            <div class="chart">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="coins">🪙</div>
+        </div>
+      </section>
+
+      <!-- RIGHT LOGIN SECTION -->
+      <section class="login-container">
+        <h2>Login to MyFinance</h2>
+
+        <p class="subtitle">Your personal finance companion</p>
+
+        <div class="security-divider">
+          <div class="lock-circle">🔒</div>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <div class="input-wrapper">
+              <span class="field-icon">👤</span>
+              <input
+                type="email"
+                id="email"
+                placeholder="Enter your email address"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-wrapper">
+              <span class="field-icon">🔒</span>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="password-toggle"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                ◉
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-button">➜ &nbsp; Login</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button type="button" id="google-button">
+          <span class="google-icon">G</span>
+          Continue with Google
+        </button>
+
+        <div class="secure-message">🛡️ Your data is safe and secure</div>
+
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <!-- EXISTING FIREBASE AND BACKEND FUNCTIONALITY -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+      } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBSx0BAhdVjdGpy6Od-85wRux62m6Zo9ZU",
+        authDomain: "myfinance-4577c.firebaseapp.com",
+        projectId: "myfinance-4577c",
+        storageBucket: "myfinance-4577c.firebasestorage.app",
+        messagingSenderId: "588056039965",
+        appId: "1:056039965:web:d8924c9f1f2decdce72cf4",
+        measurementId: "G-QCLMD01GLQ",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const googleProvider = new GoogleAuthProvider();
+
+      const loginForm = document.getElementById("login-form");
+      const loginButton = document.getElementById("login-button");
+      const googleButton = document.getElementById("google-button");
+      const message = document.getElementById("message");
+      const passwordInput = document.getElementById("password");
+      const passwordToggle = document.getElementById("password-toggle");
+
+      function showMessage(text, type) {
+        message.textContent = text;
+        message.className = type;
+      }
+
+      function storeLogin(data) {
+        if (!data.token) {
+          throw new Error("Authentication token was not received.");
+        }
+
+        sessionStorage.setItem("jwtToken", data.token);
+        sessionStorage.setItem("loggedInUser", JSON.stringify(data.user));
+
+        showMessage("Login successful!", "success");
+
+        window.location.href = "index.html";
+      }
+
+      // Show / hide password
+      passwordToggle.addEventListener("click", () => {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        passwordToggle.setAttribute("aria-pressed", String(isPassword));
+        passwordToggle.setAttribute(
+          "aria-label",
+          isPassword ? "Hide password" : "Show password",
+        );
+      });
+
+      // EMAIL AND PASSWORD LOGIN
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = passwordInput.value;
+
+        showMessage("", "");
+
+        loginButton.disabled = true;
+        loginButton.textContent = "Logging in...";
+
+        try {
+          const response = await fetch(
+            "http://localhost:8080/api/users/login",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ email, password }),
+            },
+          );
+
+          if (!response.ok) {
+            throw new Error(
+              response.status === 401
+                ? "Invalid email or password."
+                : "Login failed. Please try again.",
+            );
+          }
+
+          const data = await response.json();
+
+          storeLogin(data);
+        } catch (error) {
+          showMessage(
+            error.message === "Failed to fetch"
+              ? "Cannot connect to the backend. Check Spring Boot."
+              : error.message,
+            "error",
+          );
+        } finally {
+          loginButton.disabled = false;
+          loginButton.textContent = "➜  Login";
+        }
+      });
+
+      // GOOGLE LOGIN
+      googleButton.addEventListener("click", async () => {
+        showMessage("", "");
+
+        googleButton.disabled = true;
+        googleButton.textContent = "Connecting to Google...";
+
+        try {
+          const result = await signInWithPopup(auth, googleProvider);
+
+          const idToken = await result.user.getIdToken();
+
+          const response = await fetch(
+            "http://localhost:8080/api/users/google-login",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ idToken }),
+            },
+          );
+
+          if (!response.ok) {
+            throw new Error("Google authentication failed on the server.");
+          }
+
+          const data = await response.json();
+
+          storeLogin(data);
+        } catch (error) {
+          console.error("Google login error:", error);
+
+          showMessage(
+            error.message || "Google login failed. Please try again.",
+            "error",
+          );
+        } finally {
+          googleButton.disabled = false;
+
+          googleButton.innerHTML =
+            '<span class="google-icon">G</span> Continue with Google';
+        }
+      });
+    </script>
+  </body>
+</html>
+```

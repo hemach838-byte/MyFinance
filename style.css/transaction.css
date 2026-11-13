@@ -1,0 +1,144 @@
+.transaction-form {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 26px 28px;
+}
+
+.transaction-form h2 {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+.transaction-form .row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.transaction-form .row:last-child {
+  margin-bottom: 0;
+  align-items: flex-end;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label:not(.income-btn):not(.expense-btn) {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-gray);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  width: 100%;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+.form-group input::placeholder {
+  color: var(--text-light-gray);
+}
+
+/* Income / Expense toggle */
+
+.transaction-form .row:nth-child(2) .form-group:first-child {
+  flex-direction: row;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.income-btn,
+.expense-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-input);
+  color: var(--text-gray);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.income-btn input,
+.expense-btn input {
+  display: none;
+}
+
+.income-btn:has(input:checked) {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+.expense-btn:has(input:checked) {
+  background: var(--red-light);
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+
+/* Submit button */
+
+#Submit-button {
+  width: 100%;
+  background: var(--indigo);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#Submit-button:hover {
+  background: var(--indigo-dark);
+}
+
+/* Validation messages */
+
+.error-message {
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+/* Don't reserve space when there is no error */
+.error-message:empty {
+  display: none;
+}
+
+/* Invalid input */
+
+.input-error {
+  border-color: #ef4444 !important;
+}
+
+.input-error:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1);
+}

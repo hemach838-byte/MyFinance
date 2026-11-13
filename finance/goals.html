@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Goals - Personal Finance Tracker</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../style.css/global.css" />
+    <link rel="stylesheet" href="../style.css/main.css" />
+    <link rel="stylesheet" href="../style.css/sidebar.css" />
+    <link rel="stylesheet" href="../style.css/goals.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../images/logo.svg" alt="Logo" />
+        </div>
+
+        <nav>
+          <ul>
+            <li>
+              <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#transactions">
+                <i class="fa-solid fa-list"></i>
+                Transactions
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#add-transaction">
+                <i class="fa-solid fa-circle-plus"></i>
+                Add Transaction
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#categories">
+                <i class="fa-solid fa-tags"></i>
+                Categories
+              </a>
+            </li>
+
+            <li>
+              <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+              </a>
+            </li>
+
+            <li>
+              <a href="budgets.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budgets
+              </a>
+            </li>
+
+            <li class="active">
+              <a href="goals.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Goals
+              </a>
+            </li>
+
+            <li>
+              <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+
+          <div class="user-details">
+            <h4 id="sidebar-username">My Account</h4>
+            <p>Logged in</p>
+          </div>
+
+          <button
+            type="button"
+            class="user-menu-icon"
+            id="user-menu-button"
+            aria-label="Open account menu"
+          >
+            <i class="fas fa-ellipsis-v"></i>
+          </button>
+
+          <div class="user-dropdown" id="user-dropdown">
+            <button type="button" id="profile-option">
+              <i class="fas fa-user"></i> My Profile
+            </button>
+
+            <button type="button" id="settings-option">
+              <i class="fas fa-gear"></i> Settings
+            </button>
+
+            <button type="button" id="logout-option" class="logout-option">
+              <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- My Profile Popup -->
+        <div class="profile-modal" id="profile-modal">
+          <div class="profile-card">
+            <button
+              type="button"
+              class="profile-close"
+              id="profile-close"
+              aria-label="Close profile"
+            >
+              &times;
+            </button>
+
+            <img id="profile-photo" src="" alt="Profile photo" />
+
+            <h2 id="profile-name">My Account</h2>
+            <p id="profile-email">Email not available</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content goals-page">
+        <section class="page-header">
+          <div>
+            <h1>Financial Goals</h1>
+            <p>Set goals and track your financial progress</p>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" id="add-goal-top" class="btn-primary">
+              <i class="fa-solid fa-plus"></i>
+              Add Goal
+            </button>
+          </div>
+        </section>
+
+        <!-- Overview -->
+        <section class="goals-overview">
+          <div class="card total-card">
+            <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <div>
+              <h3>Total Goals</h3>
+              <h2 id="total-goals">0</h2>
+            </div>
+          </div>
+
+          <div class="card active-card">
+            <div class="card-icon">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div>
+              <h3>Active Goals</h3>
+              <h2 id="active-goals">0</h2>
+            </div>
+          </div>
+
+          <div class="card done-card">
+            <div class="card-icon"><i class="fa-solid fa-trophy"></i></div>
+            <div>
+              <h3>Completed Goals</h3>
+              <h2 id="completed-goals">0</h2>
+            </div>
+          </div>
+
+          <div class="card saved-card">
+            <div class="card-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+            <div>
+              <h3>Total Saved</h3>
+              <h2 id="total-saved">₹0</h2>
+            </div>
+          </div>
+        </section>
+
+        <!-- Goals list -->
+        <section class="goals-section">
+          <div class="section-header">
+            <h2>My Goals</h2>
+
+            <div class="goal-tabs" role="tablist" aria-label="Filter goals">
+              <button type="button" class="tab active" data-filter="all">
+                All
+              </button>
+              <button type="button" class="tab" data-filter="active">
+                Active
+              </button>
+              <button type="button" class="tab" data-filter="completed">
+                Completed
+              </button>
+            </div>
+          </div>
+
+          <div class="goals-list" id="goals-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Add / Edit Goal modal -->
+    <div class="goal-modal" id="goal-modal" aria-hidden="true">
+      <div
+        class="goal-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="goal-modal-title"
+      >
+        <button
+          type="button"
+          class="goal-modal-close"
+          data-close="goal-modal"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+        <h2 id="goal-modal-title">Add Goal</h2>
+        <p class="modal-sub">Decide what you are saving for and by when.</p>
+
+        <form id="goal-form" novalidate>
+          <div class="form-field">
+            <label for="goal-name">Goal name</label>
+            <input
+              type="text"
+              id="goal-name"
+              placeholder="e.g. New laptop"
+              maxlength="50"
+            />
+            <small class="field-error" id="goal-name-error"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="goal-type">Type</label>
+            <select id="goal-type">
+              <option value="general">General</option>
+              <option value="emergency">Emergency fund</option>
+              <option value="travel">Travel</option>
+              <option value="home">Home</option>
+              <option value="vehicle">Vehicle</option>
+              <option value="education">Education</option>
+              <option value="gadget">Gadget</option>
+              <option value="wedding">Wedding</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="goal-target">Target amount (₹)</label>
+              <input
+                type="number"
+                id="goal-target"
+                placeholder="e.g. 50000"
+                min="1"
+                step="any"
+              />
+              <small class="field-error" id="goal-target-error"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="goal-saved">Saved so far (₹)</label>
+              <input
+                type="number"
+                id="goal-saved"
+                placeholder="0"
+                min="0"
+                step="any"
+              />
+              <small class="field-error" id="goal-saved-error"></small>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="goal-deadline">Target date (optional)</label>
+            <input type="date" id="goal-deadline" />
+            <small class="field-error" id="goal-deadline-error"></small>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" data-close="goal-modal">
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary">Save Goal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add / Withdraw money modal -->
+    <div class="goal-modal" id="money-modal" aria-hidden="true">
+      <div
+        class="goal-modal-card small"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="money-modal-title"
+      >
+        <button
+          type="button"
+          class="goal-modal-close"
+          data-close="money-modal"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+        <h2 id="money-modal-title">Update savings</h2>
+        <p class="modal-sub" id="money-modal-sub"></p>
+
+        <form id="money-form" novalidate>
+          <div class="segmented" role="radiogroup" aria-label="Action">
+            <label>
+              <input type="radio" name="money-action" value="add" checked />
+              <span><i class="fa-solid fa-circle-plus"></i> Add money</span>
+            </label>
+            <label>
+              <input type="radio" name="money-action" value="withdraw" />
+              <span><i class="fa-solid fa-circle-minus"></i> Withdraw</span>
+            </label>
+          </div>
+
+          <div class="form-field">
+            <label for="money-amount">Amount (₹)</label>
+            <input
+              type="number"
+              id="money-amount"
+              placeholder="e.g. 2000"
+              min="1"
+              step="any"
+            />
+            <small class="field-error" id="money-amount-error"></small>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              data-close="money-modal"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="goals.js"></script>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

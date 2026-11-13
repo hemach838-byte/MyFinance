@@ -1,0 +1,76 @@
+.monthly-summary {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 26px 28px;
+}
+
+#month-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.summary-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.summary-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+}
+
+.summary-box i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.summary-box p {
+  font-size: 12.5px;
+  color: var(--text-gray);
+  margin-bottom: 4px;
+}
+
+.summary-box h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.income-summary i {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+.income-summary h3 {
+  color: var(--green-dark);
+}
+
+.expense-summary i {
+  background: var(--red-light);
+  color: var(--red-dark);
+}
+.expense-summary h3 {
+  color: var(--red-dark);
+}
+
+.saving-summary i {
+  background: var(--purple-light);
+  color: var(--purple);
+}
+.saving-summary h3 {
+  color: var(--indigo-dark);
+}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Reports - Personal Finance Tracker</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../style.css/global.css" />
+    <link rel="stylesheet" href="../style.css/main.css" />
+    <link rel="stylesheet" href="../style.css/sidebar.css" />
+    <link rel="stylesheet" href="../style.css/reports.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="../images/logo.svg" alt="Logo" />
+        </div>
+
+        <nav>
+          <ul>
+            <li>
+              <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#transactions">
+                <i class="fa-solid fa-list"></i>
+                Transactions
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#add-transaction">
+                <i class="fa-solid fa-circle-plus"></i>
+                Add Transaction
+              </a>
+            </li>
+
+            <li>
+              <a href="index.html#categories">
+                <i class="fa-solid fa-tags"></i>
+                Categories
+              </a>
+            </li>
+
+            <li class="active">
+              <a href="reports.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+              </a>
+            </li>
+
+            <li>
+              <a href="budgets.html">
+                <i class="fa-solid fa-wallet"></i>
+                Budgets
+              </a>
+            </li>
+
+            <li>
+              <a href="goals.html">
+                <i class="fa-solid fa-bullseye"></i>
+                Goals
+              </a>
+            </li>
+
+            <li>
+              <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+
+          <div class="user-details">
+            <h4 id="sidebar-username">My Account</h4>
+            <p>Logged in</p>
+          </div>
+
+          <button
+            type="button"
+            class="user-menu-icon"
+            id="user-menu-button"
+            aria-label="Open account menu"
+          >
+            <i class="fas fa-ellipsis-v"></i>
+          </button>
+
+          <div class="user-dropdown" id="user-dropdown">
+            <button type="button" id="profile-option">
+              <i class="fas fa-user"></i> My Profile
+            </button>
+
+            <button type="button" id="settings-option">
+              <i class="fas fa-gear"></i> Settings
+            </button>
+
+            <button type="button" id="logout-option" class="logout-option">
+              <i class="fas fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- My Profile Popup -->
+        <div class="profile-modal" id="profile-modal">
+          <div class="profile-card">
+            <button
+              type="button"
+              class="profile-close"
+              id="profile-close"
+              aria-label="Close profile"
+            >
+              &times;
+            </button>
+
+            <img id="profile-photo" src="" alt="Profile photo" />
+
+            <h2 id="profile-name">My Account</h2>
+            <p id="profile-email">Email not available</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content reports-page">
+        <section class="page-header">
+          <div>
+            <h1>Reports</h1>
+            <p>Analyze your income and expenses</p>
+          </div>
+
+          <div class="header-actions">
+            <select id="period-select" aria-label="Report period">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+
+            <select id="year-select" aria-label="Report year"></select>
+
+            <button type="button" id="export-btn" class="btn-primary">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              Export CSV
+            </button>
+          </div>
+        </section>
+
+        <section class="report-summary">
+          <div class="card income-card">
+            <div class="card-icon"><i class="fa-solid fa-arrow-down"></i></div>
+            <div>
+              <h3>Total Income</h3>
+              <h2 id="report-income">₹0</h2>
+            </div>
+          </div>
+
+          <div class="card expense-card">
+            <div class="card-icon"><i class="fa-solid fa-arrow-up"></i></div>
+            <div>
+              <h3>Total Expenses</h3>
+              <h2 id="report-expenses">₹0</h2>
+            </div>
+          </div>
+
+          <div class="card savings-card">
+            <div class="card-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+            <div>
+              <h3>Total Savings</h3>
+              <h2 id="report-savings">₹0</h2>
+            </div>
+          </div>
+        </section>
+
+        <section class="insights">
+          <div class="insight-box">
+            <span>Savings Rate</span>
+            <strong id="insight-rate">0%</strong>
+          </div>
+          <div class="insight-box">
+            <span id="insight-avg-label">Avg. Monthly Expense</span>
+            <strong id="insight-avg">₹0</strong>
+          </div>
+          <div class="insight-box">
+            <span>Top Spending Category</span>
+            <strong id="insight-top">-</strong>
+          </div>
+          <div class="insight-box">
+            <span>Transactions</span>
+            <strong id="insight-count">0</strong>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <div class="section-header">
+            <h2 id="trend-title">Income & Expenses</h2>
+          </div>
+
+          <div class="report-chart">
+            <canvas id="trendChart"></canvas>
+            <p class="empty-state" id="trend-empty">
+              No transactions for this period yet.
+            </p>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <div class="section-header">
+            <h2>Expense Analysis</h2>
+          </div>
+
+          <div class="analysis-grid">
+            <div class="report-chart doughnut-wrap">
+              <canvas id="categoryChart"></canvas>
+              <p class="empty-state" id="category-empty">
+                No expenses for this period yet.
+              </p>
+            </div>
+
+            <div class="category-breakdown" id="category-breakdown"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="reports.js"></script>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

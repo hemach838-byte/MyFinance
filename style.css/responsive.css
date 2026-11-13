@@ -1,0 +1,184 @@
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+
+  /* Sidebar becomes a top bar that stays in view while the page scrolls */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    align-self: stretch;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    overflow: visible;
+  }
+
+  .sidebar .logo {
+    flex-shrink: 0;
+    padding: 0 8px 0 0;
+  }
+
+  /* The menu scrolls sideways inside the bar when it does not fit */
+  .sidebar nav {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sidebar nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar nav ul {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .sidebar nav li {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+
+  .sidebar nav li span {
+    display: none;
+  }
+
+  /* User block sits at the right end of the bar */
+  .sidebar-user {
+    flex-shrink: 0;
+    margin-top: 0;
+    margin-left: auto;
+    padding: 0;
+    border-top: none;
+  }
+
+  /* Open the account menu downward instead of upward */
+  .user-dropdown {
+    top: calc(100% + 10px);
+    bottom: auto;
+    right: 0;
+  }
+
+  .content {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .transaction-form .row {
+    flex-direction: column;
+  }
+
+  .summary-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  /* Each transaction becomes a tidy card:
+     row 1: title ........ actions
+     row 2: category ..... type
+     row 3: amount ....... date            */
+  .transaction-row {
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 14px 10px;
+  }
+
+  .transaction-row > :nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .transaction-row > :nth-child(6) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .transaction-row > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .transaction-row > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .transaction-row > :nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .transaction-row > :nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+  }
+
+  .t-amount {
+    text-align: left;
+  }
+
+  .t-actions {
+    justify-content: flex-end;
+  }
+
+  /* Search and filters stack at full width */
+  .transaction-filters {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .transaction-filters .search-box,
+  .transaction-filters select {
+    width: 100%;
+  }
+
+  .welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Keep the top bar compact: hide the logo text and user name */
+  .sidebar {
+    padding: 10px 14px;
+  }
+
+  .sidebar .logo::after {
+    display: none;
+  }
+
+  .user-details {
+    display: none;
+  }
+}
