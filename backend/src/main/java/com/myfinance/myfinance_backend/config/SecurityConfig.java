@@ -1,6 +1,8 @@
 
 package com.myfinance.myfinance_backend.config;
 
+import jakarta.servlet.DispatcherType;
+
 import com.myfinance.myfinance_backend.security.JwtAuthenticationFilter;
 
 import org.springframework.context.annotation.Bean;
@@ -41,12 +43,18 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
+
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                 .requestMatchers(
-    "/api/users/register",
-    "/api/users/login",
-    "/api/users/google-login"
-).permitAll()
+                    "/api/users/register",
+                    "/api/users/login",
+                    "/api/users/google-login",
+                    "/actuator/health"
+                ).permitAll()
+
                 .anyRequest().authenticated()
             )
 
