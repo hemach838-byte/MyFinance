@@ -18,6 +18,11 @@
     <link rel="stylesheet" href="../style.css/monthly.css" />
     <link rel="stylesheet" href="../style.css/recentT.css" />
     <link rel="stylesheet" href="../style.css/responsive.css" />
+<script>
+  if (!sessionStorage.getItem("jwtToken")) {
+    window.location.replace("login.html");
+  }
+</script>
   </head>
 
   <body>

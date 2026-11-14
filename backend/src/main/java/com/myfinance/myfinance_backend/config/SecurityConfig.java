@@ -71,10 +71,10 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-            List.of("http://127.0.0.1:5502")
-        );
-
+       configuration.setAllowedOrigins(List.of(
+    "http://127.0.0.1:5502",
+    "https://myfinance-beta-opal.vercel.app"
+));
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
