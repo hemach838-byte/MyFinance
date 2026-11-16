@@ -21,6 +21,11 @@
 
     const name =
       profile.name || user.name || user.displayName || user.username || "";
+const welcomeGreeting = document.getElementById("welcome-greeting");
+
+if (name && welcomeGreeting) {
+  welcomeGreeting.textContent = `Welcome back, ${name}!`;
+}
     const email = user.email || "";
     const photo =
       profile.photo || user.photoURL || user.photoUrl || user.picture || "";
